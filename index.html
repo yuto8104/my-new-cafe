@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Café | 都会の喧騒を離れる小さな一杯</title>
+  <meta name="description" content="木の温もりに包まれた架空のカフェ『Lumière Café』の公式サイト。メニュー、モバイルオーダー、貸切利用案内をご覧いただけます。" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      color: #2f2a25;
+      background: #f7f2eb;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+      margin: 0 0 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      color: #6b625b;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: #6e4b37;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e9ddd0;
+      color: #4b3a2f;
+    }
+
+    .btn-dark {
+      background: #2f2a25;
+      color: #fff;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 242, 235, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(60, 45, 35, 0.08);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: #5f564f;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #1f1814;
+      color: #fff;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(22, 17, 14, 0.82) 0%, rgba(22, 17, 14, 0.35) 45%, rgba(22, 17, 14, 0.18) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 120px 0 72px;
+    }
+
+    .hero-sub {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e7d9ca;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-text {
+      margin: 22px 0 0;
+      max-width: 640px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: #f1e8df;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-info {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #eadfd4;
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 14px 38px rgba(67, 51, 38, 0.08);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: #665d56;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-panel,
+    .info-panel,
+    .order-box,
+    .price-box,
+    .notes-box,
+    .interior-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 38px rgba(67, 51, 38, 0.08);
+    }
+
+    .about-panel p,
+    .info-panel p,
+    .notes-box p,
+    .notes-box li,
+    .price-box li,
+    .order-box p {
+      color: #665d56;
+    }
+
+    .shop-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .shop-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee2d7;
+    }
+
+    .shop-list li:last-child {
+      border-bottom: none;
+    }
+
+    .interior-image {
+      width: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+      margin-top: 12px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .menu-category {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 38px rgba(67, 51, 38, 0.08);
+    }
+
+    .menu-category h3 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #efe5db;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-name {
+      font-weight: 600;
+    }
+
+    .menu-price {
+      white-space: nowrap;
+      color: #6e4b37;
+      font-weight: 700;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .order-steps {
+      padding-left: 1.2em;
+      color: #665d56;
+      margin: 14px 0 0;
+    }
+
+    .order-steps li + li {
+      margin-top: 8px;
+    }
+
+    .qr-area {
+      margin-top: 20px;
+      background: #f6f0e8;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px dashed #c8b7a8;
+    }
+
+    .qr-preview {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      background: #111;
+      overflow: hidden;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .qr-preview video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .scan-result {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f6f0e8;
+      color: #4d433b;
+      word-break: break-all;
+      min-height: 56px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee2d7;
+      vertical-align: top;
+    }
+
+    .price-table th {
+      width: 34%;
+      color: #4a4038;
+      font-weight: 700;
+    }
+
+    .small-notes {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #7a7068;
+    }
+
+    .notes-box {
+      font-size: 0.92rem;
+    }
+
+    .notes-box ul {
+      margin: 12px 0 0;
+      padding-left: 1.2em;
+    }
+
+    .notes-box li + li {
+      margin-top: 8px;
+    }
+
+    .footer {
+      padding: 30px 0 50px;
+      color: #7a7068;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .cards,
+      .about-grid,
+      .menu-grid,
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 72vh;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero-inner {
+        padding: 96px 0 56px;
+      }
+
+      .card,
+      .about-panel,
+      .info-panel,
+      .menu-category,
+      .order-box,
+      .price-box,
+      .notes-box,
+      .interior-box {
+        padding: 22px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-info {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">LUMIÈRE CAFÉ</div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#interior">Interior</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Mobile Order</a>
+        <a href="#private">Private Use</a>
+        <a href="#notes">Notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="cafe-interior.jpg" alt="Lumière Caféの店内イメージ" class="hero-image">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-inner">
+        <p class="hero-sub">Specialty Coffee & Quiet Time</p>
+        <h1 class="hero-title">Lumière Café</h1>
+        <p class="hero-text">
+          木の温もりと柔らかな灯りに包まれた、街角の小さなカフェ。<br>
+          一人で落ち着く時間にも、誰かと過ごす静かな午後にも。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">メニューを見る</a>
+          <a href="#order" class="btn btn-secondary">モバイルオーダー</a>
+        </div>
+
+        <div class="hero-info">
+          <span>営業時間 8:00 - 21:00</span>
+          <span>東京都灯見区白波 2-8-14</span>
+          <span>年中無休（年末年始を除く）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cards">
+          <article class="card">
+            <h3>Specialty Coffee</h3>
+            <p>シングルオリジンから深煎りブレンドまで、その日の気分に合わせた一杯を。</p>
+          </article>
+          <article class="card">
+            <h3>All-Day Café</h3>
+            <p>朝のコーヒーから午後の軽食、夜の落ち着いた時間まで気軽に使える空間です。</p>
+          </article>
+          <article class="card">
+            <h3>Mobile Order</h3>
+            <p>席に設置されたQRコードや店頭掲示からスマホ注文が可能。会計もスムーズです。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-lead">落ち着き・使いやすさ・心地よさを大切にした、今どきの街のカフェをイメージしています。</p>
+
+        <div class="about-grid">
+          <div class="about-panel">
+            <p>
+              Lumière Caféは、仕事前の一杯にも、休日の読書にも、
+              ふと立ち寄る夜の休憩にも寄り添うことを目指した架空のカフェです。<br><br>
+              木の素材感を活かした店内、控えめな音量のBGM、広めのテーブル間隔で、
+              一人利用でも複数人でも快適に過ごせる空間設計を意識しています。
+            </p>
+          </div>
+
+          <div class="info-panel">
+            <ul class="shop-list">
+              <li><strong>店名：</strong> Lumière Café（ルミエールカフェ）</li>
+              <li><strong>住所：</strong> 東京都灯見区白波 2-8-14 白波テラス 1F</li>
+              <li><strong>最寄り：</strong> 白波駅 東口 徒歩4分</li>
+              <li><strong>営業時間：</strong> 8:00 - 21:00</li>
+              <li><strong>電話：</strong> 03-4820-1187</li>
+              <li><strong>定休日：</strong> 不定休（年末年始を除く）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interior" class="section">
+      <div class="container">
+        <h2 class="section-title">Interior</h2>
+        <p class="section-lead">木の温もり、柔らかな照明、ゆったりした席配置。初めてでも過ごし方が想像しやすい空間です。</p>
+
+        <div class="interior-box">
+          <img src="cafe-interior.jpg" alt="Lumière Caféの店内写真" class="interior-image">
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <h2 class="section-title">Menu</h2>
+        <p class="section-lead">よくある定番を中心に、使いやすいラインナップで構成しています。</p>
+
+        <div class="menu-grid">
+          <article class="menu-category">
+            <h3>Drink</h3>
+            <ul class="menu-list">
+              <li><span class="menu-name">ブレンドコーヒー</span><span class="menu-price">¥520</span></li>
+              <li><span class="menu-name">カフェラテ</span><span class="menu-price">¥620</span></li>
+              <li><span class="menu-name">カプチーノ</span><span class="menu-price">¥610</span></li>
+              <li><span class="menu-name">アイスコーヒー</span><span class="menu-price">¥540</span></li>
+              <li><span class="menu-name">抹茶ラテ</span><span class="menu-price">¥680</span></li>
+              <li><span class="menu-name">季節のフルーツソーダ</span><span class="menu-price">¥700</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-category">
+            <h3>Food & Sweets</h3>
+            <ul class="menu-list">
+              <li><span class="menu-name">バタートースト</span><span class="menu-price">¥420</span></li>
+              <li><span class="menu-name">クロックムッシュ</span><span class="menu-price">¥820</span></li>
+              <li><span class="menu-name">たまごサンド</span><span class="menu-price">¥780</span></li>
+              <li><span class="menu-name">チーズケーキ</span><span class="menu-price">¥650</span></li>
+              <li><span class="menu-name">ガトーショコラ</span><span class="menu-price">¥680</span></li>
+              <li><span class="menu-name">本日の焼き菓子</span><span class="menu-price">¥380〜</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section">
+      <div class="container">
+        <h2 class="section-title">Mobile Order</h2>
+        <p class="section-lead">店頭掲示または席備え付けのQRコードからスマホでご注文いただける想定です。</p>
+
+        <div class="order-grid">
+          <div class="order-box">
+            <h3>ご利用方法</h3>
+            <ol class="order-steps">
+              <li>席にあるQRコード、または店頭掲示のコードをスマホで読み込みます。</li>
+              <li>注文ページへアクセスし、メニューを選択します。</li>
+              <li>ご注文完了後、出来上がり次第スタッフがお席へお持ちします。</li>
+            </ol>
+
+            <div class="qr-area">
+              <p><strong>カメラでQRを読み込む</strong></p>
+              <p>対応ブラウザではカメラを起動してQRコードの内容を読み取れます。</p>
+              <button id="startScanBtn" class="btn btn-dark" type="button">カメラを起動する</button>
+
+              <div id="qrPreview" class="qr-preview">
+                <video id="video" autoplay playsinline></video>
+              </div>
+
+              <div id="scanResult" class="scan-result">まだQRコードは読み取っていません。</div>
+            </div>
+          </div>
+
+          <div class="price-box">
+            <h3>補足</h3>
+            <p>
+              実際の店舗運用では、QRコードの読み込み先をモバイルオーダー専用ページへ設定する想定です。<br>
+              このサンプルでは、QRコードの文字列やURLが読み取れたことを画面に表示します。
+            </p>
+            <p class="small-notes">
+              ※ iPhone / Androidともに、ブラウザや端末によってはカメラ使用許可が必要です。<br>
+              ※ 一部環境ではQR検出機能が使えないため、その場合は通常のカメラアプリ利用を想定してください。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="private" class="section">
+      <div class="container">
+        <h2 class="section-title">Private Use & Event</h2>
+        <p class="section-lead">貸切や撮影利用、ワークショップ利用などの想定料金表です。</p>
+
+        <div class="price-box">
+          <table class="price-table">
+            <tbody>
+              <tr>
+                <th>平日貸切（2時間）</th>
+                <td>¥35,000〜 / 15名まで</td>
+              </tr>
+              <tr>
+                <th>土日祝貸切（2時間）</th>
+                <td>¥45,000〜 / 15名まで</td>
+              </tr>
+              <tr>
+                <th>延長料金</th>
+                <td>30分ごとに ¥8,000</td>
+              </tr>
+              <tr>
+                <th>撮影利用</th>
+                <td>1時間 ¥12,000〜</td>
+              </tr>
+              <tr>
+                <th>ワークショップ利用</th>
+                <td>1時間 ¥9,000〜（テーブル配置変更可）</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="small-notes">
+            ※ 内容により事前のお打ち合わせが必要です。<br>
+            ※ 飲食付きプラン、マイク・スピーカー利用、営業時間外対応は別途ご相談ください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="section">
+      <div class="container">
+        <h2 class="section-title">Notes</h2>
+        <p class="section-lead">ご来店前にご確認いただきたい注意事項です。</p>
+
+        <div class="notes-box">
+          <ul>
+            <li>店内は加熱式たばこ専用席と禁煙席に分かれております。紙巻たばこの喫煙はできません。</li>
+            <li>混雑時はお席のご利用時間を90分程度でお願いする場合があります。</li>
+            <li>大きな音での通話、オンライン会議、動画視聴はイヤホンのご利用をお願いいたします。</li>
+            <li>モバイルオーダーは通信状況や端末環境により正常に動作しない場合があります。</li>
+            <li>貸切・撮影・イベント利用は通常営業との兼ね合いによりお受けできない日時があります。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Lumière Café. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const startScanBtn = document.getElementById("startScanBtn");
+    const video = document.getElementById("video");
+    const qrPreview = document.getElementById("qrPreview");
+    const scanResult = document.getElementById("scanResult");
+
+    let stream = null;
+    let detector = null;
+    let scanning = false;
+
+    async function startScanner() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        scanResult.textContent = "この端末・ブラウザではカメラ起動に対応していません。";
+        return;
+      }
+
+      if (!("BarcodeDetector" in window)) {
+        scanResult.innerHTML = "このブラウザはQRコード検出APIに対応していません。<br>通常のカメラアプリでQRコードを読み取ってください。";
+        return;
+      }
+
+      try {
+        detector = new BarcodeDetector({ formats: ["qr_code"] });
+      } catch (error) {
+        scanResult.textContent = "QRコード検出機能の初期化に失敗しました。";
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+
+        video.srcObject = stream;
+        qrPreview.style.display = "block";
+        scanResult.textContent = "カメラを起動しました。QRコードを映してください。";
+        scanning = true;
+        requestAnimationFrame(scanLoop);
+      } catch (error) {
+        scanResult.textContent = "カメラへのアクセスが拒否されたか、利用できませんでした。";
+      }
+    }
+
+    async function scanLoop() {
+      if (!scanning || !detector || video.readyState !== 4) {
+        if (scanning) requestAnimationFrame(scanLoop);
+        return;
+      }
+
+      try {
+        const barcodes = await detector.detect(video);
+        if (barcodes.length > 0) {
+          const value = barcodes[0].rawValue || "QRコードを検出しました。";
+          scanResult.innerHTML = `<strong>読み取り結果:</strong><br>${value}`;
+          stopScanner();
+          return;
+        }
+      } catch (error) {
+        scanResult.textContent = "QRコードの読み取り中にエラーが発生しました。";
+        stopScanner();
+        return;
+      }
+
+      requestAnimationFrame(scanLoop);
+    }
+
+    function stopScanner() {
+      scanning = false;
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+    }
+
+    startScanBtn.addEventListener("click", startScanner);
+
+    window.addEventListener("beforeunload", () => {
+      stopScanner();
+    });
+  </script>
+</body>
+</html>
